@@ -1,0 +1,31 @@
+[package]
+name = "civil-date"
+description = "Total civil-calendar math: Hinnant days_from_civil/civil_from_days as const fns, no_std, zero deps"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+# pure integer core: no alloc, no syscalls, zero runtime deps
+
+[dev-dependencies]
+proptest.workspace = true
+iai-callgrind.workspace = true
+# differential oracle for the property tier only; the crate itself stays zero-dep
+chrono = { version = "0.4", default-features = false, features = ["alloc"] }
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L0" # zero estate deps: leaf position, per the A0 survey
+
+[package.metadata.notes]
+hot-path = "no panics on the documented domain, no allocation, no syscalls, no_std, no runtime deps"
+range = "MIN_YEAR/MAX_YEAR/MIN_DAYS/MAX_DAYS are the exact i64-derived domain; every intermediate fits i64 inside it"
+wrap-policy = "month/day outside 1..=12 / 1..=days_in_month wrap per Hinnant's original formula: total, deterministic, normalizes to an existing date"
+oracle = "src/oracle.rs is the forever-reference for differential testing"
+epoch = "the crate is UTC-epoch only; consumers keep their epoch offsets local (README documents the three estate variants)"

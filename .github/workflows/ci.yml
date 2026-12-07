@@ -1,0 +1,36 @@
+# Estate tier-A gate matrix via the pinned rust-kit workflow: pedantic
+# clippy, coverage >= 90%, miri, iai counters, machete — and model
+# checking through rust-kit's `kani` input (cfg(kani) code is invisible
+# to the quality job, so it runs as a dedicated job inside the shared
+# workflow). The kani version pin MUST equal the version the local
+# REQUIREMENTS.md verdicts were recorded with (0.67.0).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  schedule:
+    - cron: "0 6 1 * *" # monthly bitrot
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@1f5402b25f5a7f235c1917dc711b51d2f1338b63 # main @ 2026-12-04
+    with:
+      tier: a
+      all-features: true
+      miri: true
+      iai: true
+      machete: true
+      coverage-test-threads: "4"
+      kani: true
+      kani-version: "0.67.0"
+      kani-args: "--workspace --all-features"
