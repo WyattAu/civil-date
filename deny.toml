@@ -19,6 +19,7 @@ ignore = [
     # overflow advisories on untrusted input paths we do not expose).
     "RUSTSEC-2026-0649",
     "RUSTSEC-2026-0650",
+    "RUSTSEC-2026-0659", # serde_json non-UTF-8 map-key error message (no fixed release yet)
 ]
 version = 2
 yanked = "deny"
