@@ -1,0 +1,14 @@
+# civil-date
+
+> Total civil-calendar math: Hinnant days_from_civil/civil_from_days as const fns, no_std, zero deps. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [civil-date](https://docs.rs/civil-date): v0.1.0, Total civil-calendar math: Hinnant days_from_civil/civil_from_days as const fns, no_std, zero deps
+
+## Docs
+
+- [civil-date site](https://civil-date.wyattau.com/)
+- [Source](https://github.com/WyattAu/civil-date)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
