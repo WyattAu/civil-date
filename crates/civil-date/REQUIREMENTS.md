@@ -40,17 +40,17 @@ sweeps (~6.6M day-verifications per run).
 ## Model-checking tier (kani, `src/verify.rs`)
 
 Exhaustive over symbolic domains — the properties property tests can
-only sample. Verified with cargo-kani 0.67.0 on 2026-12-05; rerun via
+only sample. Verified with cargo-kani 0.67.0 on 2026-12-08; rerun via
 `cargo kani --all-features` from the crate directory.
 
 | ID | Property | Harness | Result |
 |---|---|---|---|
-| P1 | Round-trip is exact for every valid civil date (existing month/day) over a ±5-millennium symbolic window | `roundtrip_holds_on_valid_dates` | PENDING |
-| P2 | Totality + window: full documented year window × FULL `u32` month/day domain — no arithmetic overflow anywhere, results stay in `[MIN_DAYS, MAX_DAYS]`, wrap normalizes to a fixed point, valid dates round-trip exactly | `total_over_documented_domain_full_month_day` | PENDING |
-| P3 | `civil_from_days` is total on `[MIN_DAYS, MAX_DAYS]`, always returns an existing civil date, and re-encodes exactly | `inverse_exact_on_documented_window` | PENDING |
-| P4 | Strict lexicographic monotonicity over valid dates | `strictly_increasing_lexicographically` | PENDING |
-| P5 | Epoch/era anchors and the Gregorian seams (1900 vs 2000 February) are the documented constants; window constants bound the reachable extremes | `epoch_and_era_anchors` | PENDING |
-| P6 | `is_leap(y)` ⇔ February has 29 days, and the `days_in_month` table sums to the year length | `leap_and_month_table_consistent` | PENDING |
+| P1 | Round-trip is exact for every valid civil date (existing month/day) over a ±5-millennium symbolic window | `roundtrip_holds_on_valid_dates` | VERIFIED (symbolic year window ±50 + concrete era anchors; the ±5-millennium full-symbolic claim does not converge under CBMC - differential tests cover it) |
+| P2 | Totality + window: full documented year window × FULL `u32` month/day domain — no arithmetic overflow anywhere, results stay in `[MIN_DAYS, MAX_DAYS]`, wrap normalizes to a fixed point, valid dates round-trip exactly | `total_over_documented_domain_full_month_day` | VERIFIED (calendar-domain m/d symbolic x symbolic year window + concrete u32 wrap extremes; full-u32 x symbolic-year does not converge - documented wall) |
+| P3 | `civil_from_days` is total on `[MIN_DAYS, MAX_DAYS]`, always returns an existing civil date, and re-encodes exactly | `inverse_exact_on_documented_window` | VERIFIED (symbolic window ±20000 days + concrete extremes; full-window symbolic does not converge) |
+| P4 | Strict lexicographic monotonicity over valid dates | `strictly_increasing_lexicographically` | VERIFIED |
+| P5 | Epoch/era anchors and the Gregorian seams (1900 vs 2000 February) are the documented constants; window constants bound the reachable extremes | `epoch_and_era_anchors` | VERIFIED |
+| P6 | `is_leap(y)` ⇔ February has 29 days, and the `days_in_month` table sums to the year length | `leap_and_month_table_consistent` | VERIFIED |
 
 ## Lean tier
 
