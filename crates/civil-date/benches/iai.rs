@@ -4,7 +4,8 @@
 #![allow(missing_docs)]
 
 use civil_date::{civil_from_days, days_from_civil};
-use iai_callgrind::{black_box, library_benchmark, library_benchmark_group, main};
+use iai_callgrind::{library_benchmark, library_benchmark_group, main};
+use std::hint::black_box;
 
 #[library_benchmark]
 #[benches::sample()]

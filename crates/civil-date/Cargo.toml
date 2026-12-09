@@ -17,6 +17,10 @@ iai-callgrind.workspace = true
 # differential oracle for the property tier only; the crate itself stays zero-dep
 chrono = { version = "0.4", default-features = false, features = ["alloc"] }
 
+[[bench]]
+name = "iai"
+harness = false
+
 [lints]
 workspace = true
 
