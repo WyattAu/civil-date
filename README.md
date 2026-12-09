@@ -11,7 +11,7 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 - **Verified**: proptest laws with two differential oracles — chrono (dev-dependency only) and the crate's own naive forever-reference `src/oracle.rs` — plus exhaustive sweeps (every day of years 1..=9999 against chrono, every day of ±4000 against the oracle, ~6.6M day-verifications) and kani harnesses verifying round-trip, totality, inverse exactness, monotonicity, and calendar consistency over symbolic `i64` domains (`crates/civil-date/REQUIREMENTS.md` records verdicts).
 - **Compat**: `tests/edges.rs` pins the exact semantics of all three replaced originals, so migration is behavior-compatible.
 
-## API (v0.1.0)
+## API (v0.2.0)
 
 | Item | Law |
 |---|---|
@@ -19,7 +19,20 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 | `civil_from_days(z: i64) -> (i64, u32, u32)` | exact inverse on `[MIN_DAYS, MAX_DAYS]`; always an existing date |
 | `is_leap(y: i64) -> bool` | proleptic Gregorian, total over all `i64` |
 | `days_in_month(y: i64, m: u32) -> Option<u32>` | `None` outside `1..=12`; February honors the 400-year rule |
+| `CivilDate` | validated date (`new` returns `None` when it does not exist); `to_days`/`from_days` delegate to the pair above |
+| `TryFrom<(i64, i64, i64)> for CivilDate` | the tuple shape parsers/DBs carry; `Err(InvalidDate)` exactly when it is not an existing date |
+| `From<CivilDate> for (i64, i64, i64)` | the inverse tuple, month/day widened |
 | `MIN_YEAR`, `MAX_YEAR`, `MIN_DAYS`, `MAX_DAYS` | the exact documented windows (derived, not guessed) |
+
+```rust
+use civil_date::CivilDate;
+
+// A parser or database hands out three i64s; convert once at the boundary.
+let date = CivilDate::try_from((2026_i64, 12_i64, 9_i64)).expect("existing date");
+let z = date.to_days();
+let (y, m, d): (i64, i64, i64) = CivilDate::from_days(z).into();
+assert_eq!((y, m, d), (2026, 12, 9));
+```
 
 ## Epoch offsets (stay in the consumers — do NOT bake into the API)
 
@@ -49,4 +62,4 @@ let (y, m, d) = civil_from_days(day_number - 25_568);
 
 `make ci` = fmt-check, clippy `-D warnings` (all features, all targets), build, nextest. CI runs the pinned estate rust-kit workflow (tier a: coverage >= 90%, miri, iai counters, machete) with its `kani` input enabled (0.67.0, the version the REQUIREMENTS.md verdicts were recorded with).
 
-Status: v0.1.0 (2026-12-05, survey worklist #7). License: Apache-2.0.
+Status: v0.2.0 (2026-12-09, additive i64-friendly `CivilDate` surface). License: Apache-2.0.

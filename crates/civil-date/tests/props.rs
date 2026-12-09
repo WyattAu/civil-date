@@ -13,8 +13,8 @@
 use chrono::NaiveDate;
 use civil_date::oracle::{civil_from_days_naive, days_from_civil_naive};
 use civil_date::{
-    civil_from_days, days_from_civil, days_in_month, is_leap, MAX_DAYS, MAX_YEAR, MIN_DAYS,
-    MIN_YEAR,
+    civil_from_days, days_from_civil, days_in_month, is_leap, CivilDate, MAX_DAYS, MAX_YEAR,
+    MIN_DAYS, MIN_YEAR,
 };
 use proptest::prelude::*;
 
@@ -95,6 +95,33 @@ proptest! {
         let norm = civil_from_days(z);
         prop_assert!(norm.2 <= days_in_month(norm.0, norm.1).unwrap_or(0));
         prop_assert_eq!(days_from_civil(norm.0, norm.1, norm.2), z);
+    }
+
+    /// LAW civil-date-struct-roundtrip: the `CivilDate` round-trip equals
+    /// the `(y, m, d)` tuple round-trip on every valid date, and the tuple
+    /// conversions are inverses on it.
+    #[test]
+    fn civil_date_struct_roundtrip((y, m, d) in ymd()) {
+        let date = CivilDate::new(y, m, d).expect("valid date constructs");
+        prop_assert_eq!(date.to_days(), days_from_civil(y, m, d));
+        prop_assert_eq!(CivilDate::from_days(date.to_days()), date);
+        let (ty, tm, td) = civil_from_days(days_from_civil(y, m, d));
+        let tuple: (i64, i64, i64) = date.into();
+        prop_assert_eq!(tuple, (ty, i64::from(tm), i64::from(td)));
+        prop_assert_eq!(CivilDate::try_from(tuple).ok(), Some(date));
+    }
+
+    /// LAW civil-date-tryfrom: `TryFrom<(i64, i64, i64)>` accepts exactly
+    /// the tuples naming an existing date (month `1..=12`, day
+    /// `1..=days_in_month`) and rejects every other shape — month 0/13+,
+    /// day 0/32+, negative components, non-existent dates.
+    #[test]
+    fn civil_date_tryfrom_acceptance((y, m, d) in (-4000i64..=4000, -2i64..=14, -2i64..=34)) {
+        let expected = match (u32::try_from(m), u32::try_from(d)) {
+            (Ok(m), Ok(d)) => days_in_month(y, m).is_some_and(|last| (1..=last).contains(&d)),
+            _ => false,
+        };
+        prop_assert_eq!(CivilDate::try_from((y, m, d)).is_ok(), expected);
     }
 }
 

@@ -23,12 +23,16 @@
 //!   (concrete, zero symbolic state).
 //! - P6 calendar consistency: `is_leap(y)` <=> February has 29 days,
 //!   and the `days_in_month` table sums to the year length.
+//! - P7 `TryFrom` acceptance: `CivilDate::try_from((y, m, d))` accepts
+//!   exactly the tuples whose components name an existing date — i.e.
+//!   iff the free-function round-trip holds — over a bounded symbolic
+//!   window; negative components never fit and are rejected.
 
 #![allow(dead_code)]
 
 use crate::{
-    civil_from_days, days_from_civil, days_in_month, is_leap, MAX_DAYS, MAX_YEAR, MIN_DAYS,
-    MIN_YEAR,
+    civil_from_days, days_from_civil, days_in_month, is_leap, CivilDate, MAX_DAYS, MAX_YEAR,
+    MIN_DAYS, MIN_YEAR,
 };
 
 /// P1: exact round-trip on every valid civil date in a ±5-millennium
@@ -209,4 +213,30 @@ fn leap_and_month_table_consistent() {
         year_len,
         "month table must sum to the year length"
     );
+}
+
+/// P7: `TryFrom<(i64, i64, i64)>` accepts exactly the tuples that name an
+/// existing date: acceptance is equivalent to the free-function
+/// round-trip holding, over a bounded symbolic window (month/day ranges
+/// include the first invalid values on both sides: 0 and 13 / 0 and 32).
+#[kani::proof]
+fn tryfrom_acceptance_equivalence() {
+    let y: i64 = kani::any();
+    let m: i64 = kani::any();
+    let d: i64 = kani::any();
+    kani::assume((-50..=50).contains(&y));
+    kani::assume((0..=13).contains(&m) && (0..=32).contains(&d));
+    // In this window both components fit u32 losslessly; the fallback is
+    // unreachable and only keeps the harness panic-free.
+    let m32 = u32::try_from(m).unwrap_or(0);
+    let d32 = u32::try_from(d).unwrap_or(0);
+    let roundtrip = civil_from_days(days_from_civil(y, m32, d32)) == (y, m32, d32);
+    assert_eq!(
+        CivilDate::try_from((y, m, d)).is_ok(),
+        roundtrip,
+        "TryFrom must accept exactly the existing dates"
+    );
+    // Negative components never fit the stored types: rejected.
+    assert!(CivilDate::try_from((y, -1, 1)).is_err());
+    assert!(CivilDate::try_from((y, 1, -1)).is_err());
 }

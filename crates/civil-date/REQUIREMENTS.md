@@ -28,6 +28,8 @@ sweeps (~6.6M day-verifications per run).
 | wrap-normalizes | out-of-range month/day lands on an existing date; one re-application is a fixed point |
 | exhaustive-chrono | every day of the Gregorian seam window 1899..=2101 (both non-leap centurials + the 2000 leap centurial) and a prime-79 stride over the rest of years 1..=9999 matches chrono in both directions |
 | exhaustive-wide | every day of ±4000 (2,922,306 days) round-trips, is valid, and has an exact +1 successor; the oracle differential rides a prime-997 stride plus the window edges |
+| civil-date-struct-roundtrip | `CivilDate`'s round-trip equals the `(y, m, d)` tuple round-trip on every valid date, and `TryFrom`/`From` tuples are inverses on it |
+| civil-date-tryfrom | `TryFrom<(i64, i64, i64)>` accepts exactly the tuples naming an existing date (month `1..=12`, day `1..=days_in_month`) and rejects month 0/13+, day 0/32+, negative components, and non-existent dates |
 
 ## Compat tier (`tests/edges.rs`, pins the replaced originals)
 
@@ -51,6 +53,7 @@ only sample. Verified with cargo-kani 0.67.0 on 2026-12-08; rerun via
 | P4 | Strict lexicographic monotonicity over valid dates | `strictly_increasing_lexicographically` | VERIFIED |
 | P5 | Epoch/era anchors and the Gregorian seams (1900 vs 2000 February) are the documented constants; window constants bound the reachable extremes | `epoch_and_era_anchors` | VERIFIED |
 | P6 | `is_leap(y)` ⇔ February has 29 days, and the `days_in_month` table sums to the year length | `leap_and_month_table_consistent` | VERIFIED |
+| P7 | `TryFrom<(i64, i64, i64)>` accepts exactly the tuples naming an existing date: acceptance ⇔ the free-function round-trip holds (bounded symbolic window; negative components rejected) | `tryfrom_acceptance_equivalence` | VERIFIED (symbolic year ±50 × month 0..=13 × day 0..=32; negative components concrete) |
 
 ## Lean tier
 

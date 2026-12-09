@@ -2,6 +2,14 @@
 
 All notable changes to civil-date. Format: Keep a Changelog; versioning: semver.
 
+## [0.2.0] - 2026-12-09
+
+### Added
+
+- `CivilDate` struct (`year: i64`, `month: u32`, `day: u32`) with `new` (validated: existing month/day inside the documented year window), `to_days`, `from_days`, and `year`/`month`/`day` accessors. The i64-friendly surface for callers that carry `(i64, i64, i64)` triples; it delegates to the existing free functions (one implementation).
+- `TryFrom<(i64, i64, i64)> for CivilDate` (error `InvalidDate`) and `From<CivilDate> for (i64, i64, i64)`: convert once at the boundary instead of writing cast wrappers.
+- Evidence: proptest laws `civil_date_struct_roundtrip` / `civil_date_tryfrom_acceptance` and kani harness P7 `tryfrom_acceptance_equivalence`.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

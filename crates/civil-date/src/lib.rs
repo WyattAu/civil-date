@@ -152,3 +152,114 @@ pub const fn days_in_month(y: i64, m: u32) -> Option<u32> {
         _ => None,
     }
 }
+
+/// A validated civil date: proleptic-Gregorian year, month, and day.
+///
+/// The i64-friendly surface over the free conversion functions: callers
+/// that carry `(i64, i64, i64)` triples from parsers or databases convert
+/// once at the boundary instead of writing cast wrappers. Construction
+/// validates (an existing month/day inside the documented year window),
+/// after which [`to_days`](Self::to_days) is total.
+///
+/// ```
+/// use civil_date::CivilDate;
+///
+/// let date = CivilDate::new(2024, 2, 29).expect("leap day exists");
+/// assert_eq!(date.to_days(), 19_782);
+/// assert_eq!(CivilDate::from_days(19_782), date);
+/// let (y, m, d): (i64, i64, i64) = date.into();
+/// assert_eq!((y, m, d), (2024, 2, 29));
+/// assert!(CivilDate::try_from((2024, 2, 30)).is_err()); // no such date
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct CivilDate {
+    year: i64,
+    month: u32,
+    day: u32,
+}
+
+impl CivilDate {
+    /// The existing date `year-month-day`, or `None` when it does not
+    /// exist: `month` outside `1..=12`, `day` outside
+    /// `1..=days_in_month(year, month)`, or `year` outside
+    /// `[MIN_YEAR, MAX_YEAR]` (where the day-number arithmetic is
+    /// overflow-free).
+    #[must_use]
+    pub const fn new(year: i64, month: u32, day: u32) -> Option<Self> {
+        if year < MIN_YEAR || year > MAX_YEAR {
+            return None;
+        }
+        match days_in_month(year, month) {
+            Some(last) if day != 0 && day <= last => Some(Self { year, month, day }),
+            _ => None,
+        }
+    }
+
+    /// The proleptic-Gregorian year.
+    #[must_use]
+    pub const fn year(self) -> i64 {
+        self.year
+    }
+
+    /// The month, `1..=12`.
+    #[must_use]
+    pub const fn month(self) -> u32 {
+        self.month
+    }
+
+    /// The day of the month, `1..=days_in_month(year, month)`.
+    #[must_use]
+    pub const fn day(self) -> u32 {
+        self.day
+    }
+
+    /// Days since `1970-01-01` (UTC): exactly
+    /// [`days_from_civil`] on the stored fields.
+    #[must_use]
+    pub const fn to_days(self) -> i64 {
+        days_from_civil(self.year, self.month, self.day)
+    }
+
+    /// The date for a day number: exactly [`civil_from_days`].
+    ///
+    /// Exact and total on `[MIN_DAYS, MAX_DAYS]`; outside that window the
+    /// underlying conversion overflows (panic in debug, wrap in release).
+    #[must_use]
+    pub const fn from_days(z: i64) -> Self {
+        let (year, month, day) = civil_from_days(z);
+        Self { year, month, day }
+    }
+}
+
+/// The tuple shape callers actually carry (parsers and databases hand
+/// out three `i64`s): `Ok` exactly when it names an existing date.
+impl TryFrom<(i64, i64, i64)> for CivilDate {
+    type Error = InvalidDate;
+
+    fn try_from((year, month, day): (i64, i64, i64)) -> Result<Self, Self::Error> {
+        let month = u32::try_from(month).map_err(|_| InvalidDate)?;
+        let day = u32::try_from(day).map_err(|_| InvalidDate)?;
+        Self::new(year, month, day).ok_or(InvalidDate)
+    }
+}
+
+/// The inverse tuple: the stored fields with month/day widened to `i64`.
+impl From<CivilDate> for (i64, i64, i64) {
+    fn from(date: CivilDate) -> Self {
+        (date.year, i64::from(date.month), i64::from(date.day))
+    }
+}
+
+/// The tuple does not name an existing date in the documented year
+/// window: month outside `1..=12`, day outside `1..=days_in_month`, or a
+/// component that does not fit its stored type.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct InvalidDate;
+
+impl core::fmt::Display for InvalidDate {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str("not an existing civil date in the documented year window")
+    }
+}
+
+impl core::error::Error for InvalidDate {}
