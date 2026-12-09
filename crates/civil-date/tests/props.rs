@@ -13,8 +13,8 @@
 use chrono::NaiveDate;
 use civil_date::oracle::{civil_from_days_naive, days_from_civil_naive};
 use civil_date::{
-    civil_from_days, days_from_civil, days_in_month, is_leap, CivilDate, MAX_DAYS, MAX_YEAR,
-    MIN_DAYS, MIN_YEAR,
+    civil_from_days, days_from_civil, days_in_month, is_leap, CivilDate, InvalidDate, MAX_DAYS,
+    MAX_YEAR, MIN_DAYS, MIN_YEAR,
 };
 use proptest::prelude::*;
 
@@ -217,4 +217,42 @@ fn epoch_anchors() {
     // Domain constants: the reachable extremes stay inside the window.
     assert!(days_from_civil(MIN_YEAR, 1, 1) >= MIN_DAYS);
     assert!(days_from_civil(MAX_YEAR, 12, 31) <= MAX_DAYS);
+}
+
+/// `CivilDate` surface pins: the year-window edges, the accessors, and
+/// the `InvalidDate` error's `Display`.
+#[test]
+fn civil_date_anchors() {
+    // The documented year window is the constructor's domain: one past
+    // either edge is rejected, the edges themselves exist.
+    assert!(CivilDate::new(MIN_YEAR, 1, 1).is_some());
+    assert!(CivilDate::new(MAX_YEAR, 12, 31).is_some());
+    assert_eq!(CivilDate::new(MIN_YEAR - 1, 1, 1), None);
+    assert_eq!(CivilDate::new(MAX_YEAR + 1, 1, 1), None);
+    // Calendar invalidity is rejected, not wrapped.
+    assert_eq!(CivilDate::new(2026, 13, 1), None);
+    assert_eq!(CivilDate::new(2026, 0, 1), None);
+    assert_eq!(CivilDate::new(2026, 2, 30), None);
+    assert_eq!(CivilDate::new(2024, 2, 30), None);
+    assert_eq!(
+        CivilDate::new(2024, 2, 29).map(CivilDate::to_days),
+        Some(19_782)
+    );
+
+    let date = CivilDate::new(2024, 2, 29).unwrap();
+    assert_eq!((date.year(), date.month(), date.day()), (2024, 2, 29));
+    assert_eq!(CivilDate::from_days(date.to_days()), date);
+
+    // Components outside the stored types are rejected with the same error.
+    assert_eq!(
+        CivilDate::try_from((2026, i64::from(u32::MAX) + 1, 1)),
+        Err(InvalidDate)
+    );
+    assert_eq!(
+        CivilDate::try_from((2026, 1, i64::from(u32::MAX) + 1)),
+        Err(InvalidDate)
+    );
+    let err = CivilDate::try_from((2026, 2, 30)).unwrap_err();
+    assert_eq!(err, InvalidDate);
+    assert!(err.to_string().contains("civil date"));
 }
