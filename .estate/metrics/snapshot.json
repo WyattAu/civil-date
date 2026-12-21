@@ -1,0 +1,121 @@
+{
+  "data": {
+    "collected_at": "2026-12-21T09:35:06Z",
+    "commit": "29cca43",
+    "families": {
+      "cargo": {
+        "data": {
+          "crate": "civil-date",
+          "downloads": 297,
+          "downloads_recent": 297,
+          "source": "https://crates.io/crates/civil-date",
+          "status": "ok",
+          "version_local": "0.2.0",
+          "version_published": "0.2.0",
+          "workspace_crates": 1
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.cargo",
+        "updated_at": "2026-12-21T09:35:04Z",
+        "ver": 1
+      },
+      "ci": {
+        "data": {
+          "last_failure": {
+            "at": "2026-12-09T13:01:49Z",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          "pass_rate": 0.4,
+          "repo": "WyattAu/civil-date",
+          "runs_completed": 10,
+          "runs_success": 4,
+          "source": "https://github.com/WyattAu/civil-date/actions",
+          "status": "ok",
+          "window_days": 30
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.ci",
+        "updated_at": "2026-12-21T09:35:05Z",
+        "ver": 1
+      },
+      "security": {
+        "data": {
+          "advisories": [
+            {
+              "id": "RUSTSEC-2026-0649",
+              "package": "serde_json",
+              "title": "Deserializing RawValue from Map skips JSON validation"
+            },
+            {
+              "id": "RUSTSEC-2026-0650",
+              "package": "serde_json",
+              "title": "Parsing Value from untrusted input can overflow stack"
+            },
+            {
+              "id": "RUSTSEC-2026-0659",
+              "package": "serde_json",
+              "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
+            }
+          ],
+          "advisories_open": 3,
+          "source": "cargo audit (civil-date)",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.security",
+        "updated_at": "2026-12-21T09:35:06Z",
+        "ver": 1
+      }
+    },
+    "metrics": [
+      {
+        "label": "measured",
+        "name": "cargo.version.published",
+        "source": "https://crates.io/crates/civil-date",
+        "unit": "text",
+        "value": "0.2.0"
+      },
+      {
+        "label": "measured",
+        "name": "cargo.downloads",
+        "source": "https://crates.io/crates/civil-date",
+        "unit": "count",
+        "value": 297
+      },
+      {
+        "label": "measured",
+        "name": "workspace.crate_count",
+        "source": "cargo metadata",
+        "unit": "count",
+        "value": 1
+      },
+      {
+        "label": "measured",
+        "name": "ci.pass_rate.30d",
+        "source": "https://github.com/WyattAu/civil-date/actions",
+        "unit": "ratio",
+        "value": 0.4
+      },
+      {
+        "label": "measured",
+        "name": "ci.runs_completed.30d",
+        "source": "https://github.com/WyattAu/civil-date/actions",
+        "unit": "count",
+        "value": 10
+      },
+      {
+        "label": "measured",
+        "name": "security.advisories.open",
+        "source": "cargo audit",
+        "unit": "count",
+        "value": 3
+      }
+    ],
+    "repo": "civil-date",
+    "repo_slug": "WyattAu/civil-date"
+  },
+  "fmt": "estate.data",
+  "kind": "estate.metrics.snapshot",
+  "updated_at": "2026-12-21T09:35:06Z",
+  "ver": 1
+}
