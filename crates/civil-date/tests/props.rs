@@ -256,3 +256,61 @@ fn civil_date_anchors() {
     assert_eq!(err, InvalidDate);
     assert!(err.to_string().contains("civil date"));
 }
+
+/// jiff differential under the `jiff` feature: the same shape as the
+/// chrono oracle above, sampled over the ±4000 window (every day in the
+/// Gregorian seam window, prime stride elsewhere) plus named edges.
+/// jiff is a dev-dependency only; the crate itself stays zero-dep.
+#[cfg(feature = "jiff")]
+#[test]
+fn jiff_differential_4000_window() {
+    use jiff::civil::Date;
+    use jiff::tz::TimeZone;
+
+    fn jiff_days(y: i64, m: u32, d: u32) -> i64 {
+        let date = Date::new(
+            i16::try_from(y).unwrap(),
+            i8::try_from(m).unwrap(),
+            i8::try_from(d).unwrap(),
+        )
+        .unwrap_or_else(|e| panic!("non-existent date y={y} m={m} d={d}: {e}"));
+        date.to_zoned_datetime(TimeZone::UTC)
+            .unwrap()
+            .timestamp()
+            .as_second()
+            .div_euclid(86_400)
+    }
+
+    // Named edges: the anchors every consumer cites.
+    for (y, m, d) in [
+        (1970, 1, 1),
+        (1900, 1, 1),
+        (2000, 2, 29),
+        (2024, 2, 29),
+        (-4000, 1, 1),
+        (4000, 12, 31),
+    ] {
+        assert_eq!(
+            jiff_days(y, m, d),
+            days_from_civil(y, m, d),
+            "edge {y}-{m}-{d}"
+        );
+    }
+
+    let start = days_from_civil(-4000, 1, 1);
+    let end = days_from_civil(4000, 12, 31);
+    let seam_start = days_from_civil(1899, 1, 1);
+    let seam_end = days_from_civil(2101, 12, 31);
+    let mut z = start;
+    while z <= end {
+        let in_seam = (seam_start..=seam_end).contains(&z);
+        if !in_seam && (z - start) % 79 != 0 {
+            z += 1;
+            continue;
+        }
+        let (y, m, d) = civil_from_days(z);
+        assert_eq!(jiff_days(y, m, d), z, "jiff mismatch at z={z}");
+        assert_eq!(days_from_civil(y, m, d), z, "inverse mismatch at z={z}");
+        z += 1;
+    }
+}

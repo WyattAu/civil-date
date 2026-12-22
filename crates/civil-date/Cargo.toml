@@ -16,6 +16,13 @@ proptest.workspace = true
 iai-callgrind.workspace = true
 # differential oracle for the property tier only; the crate itself stays zero-dep
 chrono = { version = "0.4", default-features = false, features = ["alloc"] }
+# second differential oracle, gated on the `jiff` feature (dual run)
+jiff = "1.1"
+
+[features]
+# Dual-run switch (CHRONO-JIFF-DUALRUN.md): runs the jiff oracle beside
+# chrono in the property tier. chrono stays the default oracle.
+jiff = []
 
 [[bench]]
 name = "iai"
