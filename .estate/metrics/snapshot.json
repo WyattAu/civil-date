@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-23T01:38:59Z",
-    "commit": "f0063bd",
+    "collected_at": "2026-12-23T01:49:25Z",
+    "commit": "649c4eb",
     "families": {
       "cargo": {
         "data": {
@@ -16,18 +16,18 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-23T01:38:57Z",
+        "updated_at": "2026-12-23T01:49:22Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": {
-            "at": "2026-12-23T01:36:52Z",
+            "at": "2026-12-23T01:39:10Z",
             "workflow": ".github/workflows/ci.yml"
           },
-          "pass_rate": 0.25,
+          "pass_rate": 0.235,
           "repo": "WyattAu/civil-date",
-          "runs_completed": 16,
+          "runs_completed": 17,
           "runs_success": 4,
           "source": "https://github.com/WyattAu/civil-date/actions",
           "status": "ok",
@@ -35,7 +35,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-23T01:38:58Z",
+        "updated_at": "2026-12-23T01:49:23Z",
         "ver": 1
       },
       "code": {
@@ -52,21 +52,32 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-23T01:38:59Z",
+        "updated_at": "2026-12-23T01:49:24Z",
         "ver": 1
       },
       "competitors": {
-        "rows": [
-          {
-            "crate": "WyattAu",
-            "error": "https://crates.io/api/v1/crates/WyattAu: https://crates.io/api/v1/crates/WyattAu: status code 404",
-            "gh_error": "gh: https://api.github.com/repos/WyattAu: status code 404",
-            "github": "WyattAu"
-          }
-        ],
-        "set": [],
-        "source": "crates.io API + GitHub API + raw manifests",
-        "status": "ok"
+        "data": {
+          "rows": [
+            {
+              "crate": "civil-date",
+              "direct_deps": 0,
+              "downloads": 385,
+              "github": "WyattAu/civil-date",
+              "license": "NOASSERTION",
+              "msrv": "n/a",
+              "open_issues": 0,
+              "stars": 0,
+              "version": "0.2.0"
+            }
+          ],
+          "set": [],
+          "source": "crates.io API + GitHub API + raw manifests",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.competitors",
+        "updated_at": "2026-12-23T01:49:25Z",
+        "ver": 1
       },
       "docs": {
         "data": {
@@ -79,12 +90,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-23T01:38:59Z",
+        "updated_at": "2026-12-23T01:49:25Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 15,
+          "commits_90d": 16,
           "contributors": 1,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -93,7 +104,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-23T01:38:59Z",
+        "updated_at": "2026-12-23T01:49:25Z",
         "ver": 1
       },
       "graph": {
@@ -112,7 +123,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-23T01:38:59Z",
+        "updated_at": "2026-12-23T01:49:25Z",
         "ver": 1
       },
       "platform": {
@@ -131,30 +142,36 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-23T01:38:59Z",
+        "updated_at": "2026-12-23T01:49:24Z",
         "ver": 1
       },
       "security": {
-        "advisories": [
-          {
-            "id": "RUSTSEC-2026-0649",
-            "package": "serde_json",
-            "title": "Deserializing RawValue from Map skips JSON validation"
-          },
-          {
-            "id": "RUSTSEC-2026-0650",
-            "package": "serde_json",
-            "title": "Parsing Value from untrusted input can overflow stack"
-          },
-          {
-            "id": "RUSTSEC-2026-0659",
-            "package": "serde_json",
-            "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
-          }
-        ],
-        "advisories_open": 3,
-        "source": "cargo audit (civil-date)",
-        "status": "ok"
+        "data": {
+          "advisories": [
+            {
+              "id": "RUSTSEC-2026-0649",
+              "package": "serde_json",
+              "title": "Deserializing RawValue from Map skips JSON validation"
+            },
+            {
+              "id": "RUSTSEC-2026-0650",
+              "package": "serde_json",
+              "title": "Parsing Value from untrusted input can overflow stack"
+            },
+            {
+              "id": "RUSTSEC-2026-0659",
+              "package": "serde_json",
+              "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
+            }
+          ],
+          "advisories_open": 3,
+          "source": "cargo audit (civil-date)",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.security",
+        "updated_at": "2026-12-23T01:49:24Z",
+        "ver": 1
       },
       "size": {
         "data": {
@@ -163,7 +180,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-23T01:38:59Z",
+        "updated_at": "2026-12-23T01:49:25Z",
         "ver": 1
       }
     },
@@ -194,14 +211,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/civil-date/actions",
         "unit": "ratio",
-        "value": 0.25
+        "value": 0.235
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/civil-date/actions",
         "unit": "count",
-        "value": 16
+        "value": 17
       },
       {
         "label": "measured",
@@ -216,6 +233,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-23T01:38:59Z",
+  "updated_at": "2026-12-23T01:49:25Z",
   "ver": 1
 }

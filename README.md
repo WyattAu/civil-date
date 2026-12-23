@@ -10,8 +10,8 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 | cargo.version.published | 0.2.0 | measured | https://crates.io/crates/civil-date |
 | cargo.downloads | 385 | measured | https://crates.io/crates/civil-date |
 | workspace.crate_count | 1 | measured | cargo metadata |
-| ci.pass_rate.30d | 25.0 % | measured | https://github.com/WyattAu/civil-date/actions |
-| ci.runs_completed.30d | 16 | measured | https://github.com/WyattAu/civil-date/actions |
+| ci.pass_rate.30d | 23.5 % | measured | https://github.com/WyattAu/civil-date/actions |
+| ci.runs_completed.30d | 17 | measured | https://github.com/WyattAu/civil-date/actions |
 | security.advisories.open | 3 open (details after fix) | measured | cargo audit |
 
 ## Platform compatibility
@@ -23,6 +23,14 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 | no_std | false |
 | wasm target tested in CI | false |
 | crate type | lib |
+
+## Ecosystem comparison (measured)
+
+| Crate | Version | Downloads | Stars | Open issues | MSRV | Direct deps |
+|---|---|---|---|---|---|---|
+| civil-date | 0.2.0 | 385 | 0 | 0 | n/a | 0 |
+
+*Measured from crates.io and GitHub APIs on 2026-12-23. Sources in the snapshot.*
 
 <!-- estate-metrics managed: end -->
 
