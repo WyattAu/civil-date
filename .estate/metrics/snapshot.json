@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-23T01:35:35Z",
-    "commit": "7a87806",
+    "collected_at": "2026-12-23T01:36:39Z",
+    "commit": "10911df",
     "families": {
       "cargo": {
         "crate": "civil-date",
@@ -15,12 +15,12 @@
       },
       "ci": {
         "last_failure": {
-          "at": "2026-12-23T01:35:00Z",
+          "at": "2026-12-23T01:35:47Z",
           "workflow": ".github/workflows/ci.yml"
         },
-        "pass_rate": 0.286,
+        "pass_rate": 0.267,
         "repo": "WyattAu/civil-date",
-        "runs_completed": 14,
+        "runs_completed": 15,
         "runs_success": 4,
         "source": "https://github.com/WyattAu/civil-date/actions",
         "status": "ok",
@@ -59,7 +59,7 @@
         "unregistered": 5
       },
       "git": {
-        "commits_90d": 13,
+        "commits_90d": 14,
         "contributors": 1,
         "last_commit_age_days": 0,
         "source": "git log/shortlog/tag",
@@ -146,14 +146,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/civil-date/actions",
         "unit": "ratio",
-        "value": 0.286
+        "value": 0.267
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/civil-date/actions",
         "unit": "count",
-        "value": 14
+        "value": 15
       },
       {
         "label": "measured",
@@ -168,6 +168,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-23T01:35:35Z",
+  "updated_at": "2026-12-23T01:36:39Z",
   "ver": 1
 }

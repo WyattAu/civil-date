@@ -10,8 +10,8 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 | cargo.version.published | 0.2.0 | measured | https://crates.io/crates/civil-date |
 | cargo.downloads | 385 | measured | https://crates.io/crates/civil-date |
 | workspace.crate_count | 1 | measured | cargo metadata |
-| ci.pass_rate.30d | 28.6 % | measured | https://github.com/WyattAu/civil-date/actions |
-| ci.runs_completed.30d | 14 | measured | https://github.com/WyattAu/civil-date/actions |
+| ci.pass_rate.30d | 26.7 % | measured | https://github.com/WyattAu/civil-date/actions |
+| ci.runs_completed.30d | 15 | measured | https://github.com/WyattAu/civil-date/actions |
 | security.advisories.open | 3 open (details after fix) | measured | cargo audit |
 
 <!-- estate-metrics managed: end -->
