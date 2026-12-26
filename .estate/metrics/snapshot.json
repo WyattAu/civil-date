@@ -1,13 +1,13 @@
 {
   "data": {
-    "collected_at": "2026-12-25T05:00:28Z",
-    "commit": "c8467a8",
+    "collected_at": "2026-12-26T05:00:16Z",
+    "commit": "feb0b85",
     "families": {
       "cargo": {
         "data": {
           "crate": "civil-date",
-          "downloads": 575,
-          "downloads_recent": 575,
+          "downloads": 615,
+          "downloads_recent": 615,
           "source": "https://crates.io/crates/civil-date",
           "status": "ok",
           "version_local": "0.2.0",
@@ -16,7 +16,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-25T05:00:21Z",
+        "updated_at": "2026-12-26T05:00:10Z",
         "ver": 1
       },
       "ci": {
@@ -35,7 +35,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-25T05:00:22Z",
+        "updated_at": "2026-12-26T05:00:11Z",
         "ver": 1
       },
       "code": {
@@ -52,7 +52,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-25T05:00:24Z",
+        "updated_at": "2026-12-26T05:00:13Z",
         "ver": 1
       },
       "competitors": {
@@ -61,7 +61,7 @@
             {
               "crate": "civil-date",
               "direct_deps": 0,
-              "downloads": 575,
+              "downloads": 615,
               "github": "WyattAu/civil-date",
               "license": "NOASSERTION",
               "msrv": "n/a",
@@ -74,7 +74,7 @@
             {
               "crate": "time",
               "direct_deps": 0,
-              "downloads": 1242890801,
+              "downloads": 1246616598,
               "github": "time-rs/time",
               "license": "Apache-2.0",
               "msrv": "n/a",
@@ -87,7 +87,7 @@
             {
               "crate": "chrono",
               "direct_deps": 6,
-              "downloads": 1140350376,
+              "downloads": 1143701613,
               "github": "chronotope/chrono",
               "license": "NOASSERTION",
               "msrv": "n/a",
@@ -107,7 +107,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-25T05:00:27Z",
+        "updated_at": "2026-12-26T05:00:16Z",
         "ver": 1
       },
       "docs": {
@@ -121,12 +121,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-25T05:00:27Z",
+        "updated_at": "2026-12-26T05:00:16Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 20,
+          "commits_90d": 21,
           "contributors": 1,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -135,7 +135,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-25T05:00:27Z",
+        "updated_at": "2026-12-26T05:00:16Z",
         "ver": 1
       },
       "graph": {
@@ -154,7 +154,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-25T05:00:27Z",
+        "updated_at": "2026-12-26T05:00:16Z",
         "ver": 1
       },
       "platform": {
@@ -173,7 +173,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-25T05:00:24Z",
+        "updated_at": "2026-12-26T05:00:13Z",
         "ver": 1
       },
       "security": {
@@ -201,7 +201,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-25T05:00:24Z",
+        "updated_at": "2026-12-26T05:00:13Z",
         "ver": 1
       },
       "size": {
@@ -211,7 +211,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-25T05:00:27Z",
+        "updated_at": "2026-12-26T05:00:16Z",
         "ver": 1
       }
     },
@@ -252,6 +252,10 @@
         {
           "ts": "2026-12-24T05:00:21Z",
           "value": 448.0
+        },
+        {
+          "ts": "2026-12-25T05:00:28Z",
+          "value": 575.0
         }
       ],
       "ci.pass_rate.30d": [
@@ -290,6 +294,10 @@
         {
           "ts": "2026-12-24T05:00:21Z",
           "value": 0.211
+        },
+        {
+          "ts": "2026-12-25T05:00:28Z",
+          "value": 0.2
         }
       ],
       "ci.runs_completed.30d": [
@@ -328,6 +336,10 @@
         {
           "ts": "2026-12-24T05:00:21Z",
           "value": 19.0
+        },
+        {
+          "ts": "2026-12-25T05:00:28Z",
+          "value": 20.0
         }
       ],
       "security.advisories.open": [
@@ -365,6 +377,10 @@
         },
         {
           "ts": "2026-12-24T05:00:21Z",
+          "value": 3.0
+        },
+        {
+          "ts": "2026-12-25T05:00:28Z",
           "value": 3.0
         }
       ],
@@ -404,6 +420,10 @@
         {
           "ts": "2026-12-24T05:00:21Z",
           "value": 1.0
+        },
+        {
+          "ts": "2026-12-25T05:00:28Z",
+          "value": 1.0
         }
       ]
     },
@@ -420,7 +440,7 @@
         "name": "cargo.downloads",
         "source": "https://crates.io/crates/civil-date",
         "unit": "count",
-        "value": 575
+        "value": 615
       },
       {
         "label": "measured",
@@ -456,6 +476,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-25T05:00:28Z",
+  "updated_at": "2026-12-26T05:00:16Z",
   "ver": 1
 }
