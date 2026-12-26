@@ -9,10 +9,10 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 <table>
 <tr><th>metric</th><th>value</th><th>Δ</th></tr>
 <tr><td>cargo.version.published</td><td>0.2.0</td><td></td></tr>
-<tr><td>downloads</td><td>615</td><td><sub>↑</sub></td></tr>
+<tr><td>downloads</td><td>623</td><td><sub>↑</sub></td></tr>
 <tr><td>crate_count</td><td>1</td><td><sub>=</sub></td></tr>
-<tr><td>ci.pass_rate.30d</td><td>20.0 %</td><td><sub>↓</sub></td></tr>
-<tr><td>ci.runs_completed.30d</td><td>20</td><td><sub>↑</sub></td></tr>
+<tr><td>ci.pass_rate.30d</td><td>20.0 %</td><td><sub>=</sub></td></tr>
+<tr><td>ci.runs_completed.30d</td><td>20</td><td><sub>=</sub></td></tr>
 <tr><td>security.advisories.open</td><td>3</td><td><sub>=</sub></td></tr>
 </table>
 </td>
@@ -32,25 +32,25 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| civil-date | 0.2.0 | 615 | 0 | 0 | n/a | 0 | false | false |
-| time | 0.3.55 | 1246616598 | 1443 | 16 | n/a | 0 | false | false |
-| chrono | 0.4.46 | 1143701613 | 4038 | 191 | n/a | 6 | false | false |
+| civil-date | 0.2.0 | 623 | 0 | 0 | n/a | 0 | false | false |
+| time | 0.3.55 | 1248239411 | 1443 | 16 | n/a | 0 | false | false |
+| chrono | 0.4.46 | 1145170548 | 4038 | 191 | n/a | 6 | false | false |
 </details>
 
 ```mermaid
 xychart-beta
     title "cargo.downloads"
-    x-axis [12-21, 12-22, 12-23, 12-24, 12-25]
-    y-axis 0 --> 662
-    line [297, 360, 385, 385, 385, 385, 385, 385, 448, 575]
+    x-axis [12-21, 12-22, 12-23, 12-24, 12-25, 12-26]
+    y-axis 0 --> 708
+    line [297, 360, 385, 385, 385, 385, 385, 385, 448, 575, 615]
 ```
 
 ```mermaid
 xychart-beta
     title "ci.pass_rate.30d"
-    x-axis [12-21, 12-22, 12-23, 12-24, 12-25]
+    x-axis [12-21, 12-22, 12-23, 12-24, 12-25, 12-26]
     y-axis 0 --> 1
-    line [0.4, 0.364, 0.308, 0.286, 0.267, 0.25, 0.222, 0.222, 0.211, 0.2]
+    line [0.4, 0.364, 0.308, 0.286, 0.267, 0.25, 0.222, 0.222, 0.211, 0.2, 0.2]
 ```
 
 <details>
@@ -59,9 +59,9 @@ xychart-beta
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| civil-date | 0.2.0 | 615 | 0 | 0 | n/a | 0 | false | false |
-| time | 0.3.55 | 1246616598 | 1443 | 16 | n/a | 0 | false | false |
-| chrono | 0.4.46 | 1143701613 | 4038 | 191 | n/a | 6 | false | false |
+| civil-date | 0.2.0 | 623 | 0 | 0 | n/a | 0 | false | false |
+| time | 0.3.55 | 1248239411 | 1443 | 16 | n/a | 0 | false | false |
+| chrono | 0.4.46 | 1145170548 | 4038 | 191 | n/a | 6 | false | false |
 </details>
 <!-- estate-metrics managed: end -->
 
