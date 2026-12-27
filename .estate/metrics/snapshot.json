@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-27T05:01:33Z",
-    "commit": "ac24dc0",
+    "collected_at": "2026-12-27T05:09:21Z",
+    "commit": "f18d6ab",
     "families": {
       "bench": {
         "data": {
@@ -11,7 +11,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-27T05:01:33Z",
+        "updated_at": "2026-12-27T05:09:20Z",
         "ver": 1
       },
       "cargo": {
@@ -27,7 +27,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-27T05:01:26Z",
+        "updated_at": "2026-12-27T05:09:16Z",
         "ver": 1
       },
       "ci": {
@@ -46,7 +46,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-27T05:01:28Z",
+        "updated_at": "2026-12-27T05:09:18Z",
         "ver": 1
       },
       "code": {
@@ -63,7 +63,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-27T05:01:30Z",
+        "updated_at": "2026-12-27T05:09:19Z",
         "ver": 1
       },
       "competitors": {
@@ -73,52 +73,21 @@
               "crate": "civil-date",
               "direct_deps": 0,
               "downloads": 657,
+              "gh_error": "gh: https://api.github.com/repos/WyattAu/civil-date: status code 403",
               "github": "WyattAu/civil-date",
-              "license": "NOASSERTION",
               "msrv": "n/a",
               "no_std_support": false,
-              "open_issues": 0,
-              "stars": 0,
               "version": "0.2.0",
-              "wasm_support": false
-            },
-            {
-              "crate": "time",
-              "direct_deps": 0,
-              "downloads": 1249952278,
-              "github": "time-rs/time",
-              "license": "Apache-2.0",
-              "msrv": "n/a",
-              "no_std_support": false,
-              "open_issues": 16,
-              "stars": 1443,
-              "version": "0.3.55",
-              "wasm_support": false
-            },
-            {
-              "crate": "chrono",
-              "direct_deps": 6,
-              "downloads": 1146677361,
-              "github": "chronotope/chrono",
-              "license": "NOASSERTION",
-              "msrv": "n/a",
-              "no_std_support": false,
-              "open_issues": 191,
-              "stars": 4038,
-              "version": "0.4.46",
               "wasm_support": false
             }
           ],
-          "set": [
-            "time",
-            "chrono"
-          ],
+          "set": [],
           "source": "crates.io API + GitHub API + raw manifests",
           "status": "ok"
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-27T05:01:33Z",
+        "updated_at": "2026-12-27T05:09:20Z",
         "ver": 1
       },
       "docs": {
@@ -132,7 +101,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-27T05:01:33Z",
+        "updated_at": "2026-12-27T05:09:20Z",
         "ver": 1
       },
       "git": {
@@ -146,7 +115,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-27T05:01:33Z",
+        "updated_at": "2026-12-27T05:09:20Z",
         "ver": 1
       },
       "graph": {
@@ -165,7 +134,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-27T05:01:33Z",
+        "updated_at": "2026-12-27T05:09:20Z",
         "ver": 1
       },
       "platform": {
@@ -184,7 +153,35 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-27T05:01:30Z",
+        "updated_at": "2026-12-27T05:09:19Z",
+        "ver": 1
+      },
+      "progress": {
+        "data": {
+          "files": 6,
+          "fixme": 0,
+          "hack": 0,
+          "lines": 1037,
+          "open_issues": 0,
+          "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+          "status": "ok",
+          "todo": 0
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.progress",
+        "updated_at": "2026-12-27T05:09:20Z",
+        "ver": 1
+      },
+      "secrets": {
+        "data": {
+          "findings": 0,
+          "source": "gitleaks detect over working tree",
+          "status": "ok",
+          "tool": "gitleaks"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.secrets",
+        "updated_at": "2026-12-27T05:09:20Z",
         "ver": 1
       },
       "security": {
@@ -212,7 +209,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-27T05:01:30Z",
+        "updated_at": "2026-12-27T05:09:19Z",
         "ver": 1
       },
       "size": {
@@ -222,7 +219,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-27T05:01:33Z",
+        "updated_at": "2026-12-27T05:09:20Z",
         "ver": 1
       }
     },
@@ -279,6 +276,10 @@
         {
           "ts": "2026-12-26T20:11:12Z",
           "value": 632.0
+        },
+        {
+          "ts": "2026-12-27T05:01:33Z",
+          "value": 657.0
         }
       ],
       "ci.pass_rate.30d": [
@@ -333,6 +334,10 @@
         {
           "ts": "2026-12-26T20:11:12Z",
           "value": 0.182
+        },
+        {
+          "ts": "2026-12-27T05:01:33Z",
+          "value": 0.174
         }
       ],
       "ci.runs_completed.30d": [
@@ -387,6 +392,10 @@
         {
           "ts": "2026-12-26T20:11:12Z",
           "value": 22.0
+        },
+        {
+          "ts": "2026-12-27T05:01:33Z",
+          "value": 23.0
         }
       ],
       "security.advisories.open": [
@@ -440,6 +449,10 @@
         },
         {
           "ts": "2026-12-26T20:11:12Z",
+          "value": 3.0
+        },
+        {
+          "ts": "2026-12-27T05:01:33Z",
           "value": 3.0
         }
       ],
@@ -495,6 +508,10 @@
         {
           "ts": "2026-12-26T20:11:12Z",
           "value": 1.0
+        },
+        {
+          "ts": "2026-12-27T05:01:33Z",
+          "value": 1.0
         }
       ]
     },
@@ -540,6 +557,90 @@
         "source": "cargo audit",
         "unit": "count",
         "value": 3
+      },
+      {
+        "label": "measured",
+        "name": "code.lines",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 1037
+      },
+      {
+        "label": "measured",
+        "name": "code.files",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 6
+      },
+      {
+        "label": "measured",
+        "name": "code.unsafe_blocks",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 2
+      },
+      {
+        "label": "measured",
+        "name": "code.unwraps",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 13
+      },
+      {
+        "label": "measured",
+        "name": "code.msrv",
+        "source": "Cargo.toml",
+        "unit": "text",
+        "value": "1.85"
+      },
+      {
+        "label": "measured",
+        "name": "graph.lock_packages",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 74
+      },
+      {
+        "label": "measured",
+        "name": "graph.deps_direct",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 2
+      },
+      {
+        "label": "measured",
+        "name": "graph.duplicate_crates",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 1
+      },
+      {
+        "label": "measured",
+        "name": "progress.todo",
+        "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "label": "measured",
+        "name": "progress.fixme",
+        "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "label": "measured",
+        "name": "progress.open_issues",
+        "source": "GitHub open issues+PRs",
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "label": "measured",
+        "name": "security.secrets_found",
+        "source": "gitleaks detect",
+        "unit": "count",
+        "value": 0
       }
     ],
     "repo": "civil-date",
@@ -547,6 +648,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-27T05:01:33Z",
+  "updated_at": "2026-12-27T05:09:21Z",
   "ver": 1
 }
