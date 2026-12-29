@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-28T05:00:28Z",
-    "commit": "cb9674b",
+    "collected_at": "2026-12-29T05:00:23Z",
+    "commit": "9a3407f",
     "families": {
       "bench": {
         "data": {
@@ -11,14 +11,14 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-28T05:00:26Z",
+        "updated_at": "2026-12-29T05:00:21Z",
         "ver": 1
       },
       "cargo": {
         "data": {
           "crate": "civil-date",
-          "downloads": 719,
-          "downloads_recent": 719,
+          "downloads": 760,
+          "downloads_recent": 760,
           "source": "https://crates.io/crates/civil-date",
           "status": "ok",
           "version_local": "0.2.0",
@@ -27,18 +27,18 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-28T05:00:21Z",
+        "updated_at": "2026-12-29T05:00:15Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": {
-            "at": "2026-12-27T06:03:44Z",
+            "at": "2026-12-28T09:11:32Z",
             "workflow": ".github/workflows/ci.yml"
           },
-          "pass_rate": 0.167,
+          "pass_rate": 0.16,
           "repo": "WyattAu/civil-date",
-          "runs_completed": 24,
+          "runs_completed": 25,
           "runs_success": 4,
           "source": "https://github.com/WyattAu/civil-date/actions",
           "status": "ok",
@@ -46,7 +46,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-28T05:00:22Z",
+        "updated_at": "2026-12-29T05:00:17Z",
         "ver": 1
       },
       "code": {
@@ -63,7 +63,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-28T05:00:24Z",
+        "updated_at": "2026-12-29T05:00:19Z",
         "ver": 1
       },
       "competitors": {
@@ -72,7 +72,7 @@
             {
               "crate": "civil-date",
               "direct_deps": 0,
-              "downloads": 719,
+              "downloads": 760,
               "github": "WyattAu/civil-date",
               "license": "NOASSERTION",
               "msrv": "n/a",
@@ -85,20 +85,20 @@
             {
               "crate": "time",
               "direct_deps": 0,
-              "downloads": 1253393449,
+              "downloads": 1257643418,
               "github": "time-rs/time",
               "license": "Apache-2.0",
               "msrv": "n/a",
               "no_std_support": false,
-              "open_issues": 16,
-              "stars": 1443,
+              "open_issues": 17,
+              "stars": 1445,
               "version": "0.3.55",
               "wasm_support": false
             },
             {
               "crate": "chrono",
               "direct_deps": 6,
-              "downloads": 1149712786,
+              "downloads": 1153577158,
               "github": "chronotope/chrono",
               "license": "NOASSERTION",
               "msrv": "n/a",
@@ -118,7 +118,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-28T05:00:26Z",
+        "updated_at": "2026-12-29T05:00:21Z",
         "ver": 1
       },
       "docs": {
@@ -132,12 +132,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-28T05:00:26Z",
+        "updated_at": "2026-12-29T05:00:21Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 28,
+          "commits_90d": 29,
           "contributors": 1,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -146,7 +146,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-28T05:00:26Z",
+        "updated_at": "2026-12-29T05:00:21Z",
         "ver": 1
       },
       "graph": {
@@ -165,7 +165,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-28T05:00:26Z",
+        "updated_at": "2026-12-29T05:00:21Z",
         "ver": 1
       },
       "platform": {
@@ -184,7 +184,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-28T05:00:24Z",
+        "updated_at": "2026-12-29T05:00:19Z",
         "ver": 1
       },
       "progress": {
@@ -200,7 +200,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.progress",
-        "updated_at": "2026-12-28T05:00:27Z",
+        "updated_at": "2026-12-29T05:00:22Z",
         "ver": 1
       },
       "secrets": {
@@ -212,7 +212,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.secrets",
-        "updated_at": "2026-12-28T05:00:27Z",
+        "updated_at": "2026-12-29T05:00:22Z",
         "ver": 1
       },
       "security": {
@@ -224,7 +224,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-28T05:00:24Z",
+        "updated_at": "2026-12-29T05:00:19Z",
         "ver": 1
       },
       "size": {
@@ -234,7 +234,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-28T05:00:26Z",
+        "updated_at": "2026-12-29T05:00:21Z",
         "ver": 1
       }
     },
@@ -693,7 +693,7 @@
         "name": "cargo.downloads",
         "source": "https://crates.io/crates/civil-date",
         "unit": "count",
-        "value": 719
+        "value": 760
       },
       {
         "label": "measured",
@@ -707,14 +707,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/civil-date/actions",
         "unit": "ratio",
-        "value": 0.167
+        "value": 0.16
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/civil-date/actions",
         "unit": "count",
-        "value": 24
+        "value": 25
       },
       {
         "label": "measured",
@@ -813,6 +813,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-28T05:00:28Z",
+  "updated_at": "2026-12-29T05:00:23Z",
   "ver": 1
 }
