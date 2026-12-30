@@ -9,7 +9,7 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 <table>
 <tr><th>metric</th><th>value</th><th>Δ</th></tr>
 <tr><td>cargo.version.published</td><td>0.2.0</td><td></td></tr>
-<tr><td>downloads</td><td>829</td><td><sub>↑</sub></td></tr>
+<tr><td>downloads</td><td>843</td><td><sub>↑</sub></td></tr>
 <tr><td>crate_count</td><td>1</td><td><sub>=</sub></td></tr>
 <tr><td>ci.pass_rate.30d</td><td>16.0 %</td><td><sub>↓</sub></td></tr>
 <tr><td>ci.runs_completed.30d</td><td>25</td><td><sub>↑</sub></td></tr>
@@ -46,9 +46,9 @@ Total civil-calendar math: Howard Hinnant's `days_from_civil`/`civil_from_days` 
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| civil-date | 0.2.0 | 829 | 0 | 0 | n/a | 0 | false | false |
-| time | 0.3.55 | 1261982964 | 1445 | 17 | n/a | 0 | false | false |
-| chrono | 0.4.46 | 1157523194 | 4038 | 191 | n/a | 6 | false | false |
+| civil-date | 0.2.0 | 843 | 0 | 0 | n/a | 0 | false | false |
+| time | 0.3.55 | 1265057678 | 1445 | 17 | n/a | 0 | false | false |
+| chrono | 0.4.46 | 1160278000 | 4039 | 191 | n/a | 6 | false | false |
 </details>
 
 ```mermaid
@@ -73,9 +73,9 @@ xychart-beta
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| civil-date | 0.2.0 | 829 | 0 | 0 | n/a | 0 | false | false |
-| time | 0.3.55 | 1261982964 | 1445 | 17 | n/a | 0 | false | false |
-| chrono | 0.4.46 | 1157523194 | 4038 | 191 | n/a | 6 | false | false |
+| civil-date | 0.2.0 | 843 | 0 | 0 | n/a | 0 | false | false |
+| time | 0.3.55 | 1265057678 | 1445 | 17 | n/a | 0 | false | false |
+| chrono | 0.4.46 | 1160278000 | 4039 | 191 | n/a | 6 | false | false |
 </details>
 <!-- estate-metrics managed: end -->
 
